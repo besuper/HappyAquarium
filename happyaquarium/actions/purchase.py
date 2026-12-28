@@ -2,7 +2,7 @@ import time
 
 from . import action
 from ._common import ERR_NOT_ENOUGH_MONEY, ERR_UNKNOWN_ITEM, find_tank, pay
-from ..game import catalog, treasure
+from ..game import catalog, growth, treasure
 from ..storage import new_tank_item
 
 
@@ -35,6 +35,20 @@ def buy_food(ctx, food, quantity):
             "coins": player["coins"], "pearls": player["pearls"]}
 
 
+def grow_fish(ctx):
+    tank_item_id = int(ctx.params.get("tank_item_id", 0))
+    row = next((r for tank in ctx.player["tanks"] for r in tank["items"] if r["tankItemId"] == tank_item_id), None)
+    now = int(time.time())
+    # Eggs, adults and objects cannot grow: refuse before taking the money
+    if row is None or not 0 <= growth.level(row, now) < growth.ADULT:
+        return {"error": ERR_UNKNOWN_ITEM}
+    if not pay(ctx.player, catalog.INSTANT_ADULT["coin_cost"], catalog.INSTANT_ADULT["action_point_cost"]):
+        return {"error": ERR_NOT_ENOUGH_MONEY}
+    row["age"] = catalog.ITEMS[row["itemId"]]["growth_rate"] * growth.ADULT
+    row["last_age_update"] = now
+    return {"error": 0, "coins": ctx.player["coins"], "pearls": ctx.player["pearls"]}
+
+
 def replay_daily_treasure(ctx):
     pearls = ctx.config["daily_treasure"]["replay_pearls"]
     if not pay(ctx.player, 0, pearls):
@@ -50,6 +64,8 @@ def purchase(ctx):
     quantity = max(1, int(ctx.params.get("quantity", 1)))
     if store_id == catalog.DAILY_TREASURE_STORE_ID:
         reply = replay_daily_treasure(ctx)
+    elif store_id == catalog.INSTANT_ADULT_STORE_ID:
+        reply = grow_fish(ctx)
     elif store_id in catalog.FOOD_STORE:
         reply = buy_food(ctx, catalog.FOOD_ITEMS[catalog.FOOD_STORE[store_id]], quantity)
     elif store_id in catalog.STORE:

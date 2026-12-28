@@ -38,6 +38,10 @@
   "placeholder_art": {
     "23": "swf/chest/Chest_Stub.swf"
   },
+  "instant_adult": {
+    "coins": 0,
+    "pearls": 5
+  },
   "super_food_packs": [
     {
       "amount": 5,

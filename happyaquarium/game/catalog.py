@@ -176,6 +176,14 @@ for i, pack in enumerate(CONFIG["super_food_packs"]):
                                     f"{pack['amount']} Super Food", ICON_SUPER_FOOD)
 FOOD_STORE = {FOOD_STORE_ID_OFFSET + food_id: food_id for food_id in FOOD_ITEMS}
 
+# Hardcoded in the client (SingleFishFood, behind the "Grow" button of a young fish).
+# The original price is lost: the one in config.json is ours.
+INSTANT_ADULT_FOOD_ID = 14
+INSTANT_ADULT_STORE_ID = 4571
+INSTANT_ADULT = food_item(INSTANT_ADULT_FOOD_ID, 7, 1, CONFIG["instant_adult"]["coins"],
+                          CONFIG["instant_adult"]["pearls"], "Instant Adult", 1)
+INSTANT_ADULT["description"] = "Turns this fish into an adult right away."
+
 
 # DailyTreasure needs a daily-treasure GenericItem and its store row for the "play again" button
 DAILY_TREASURE_ID = 1
@@ -280,7 +288,7 @@ def tanks(cdn):
 
 
 def food_items():
-    return {str(i): row for i, row in FOOD_ITEMS.items()}
+    return {str(i): row for i, row in {**FOOD_ITEMS, INSTANT_ADULT_FOOD_ID: INSTANT_ADULT}.items()}
 
 
 def store_items():
@@ -290,6 +298,8 @@ def store_items():
         rows[str(store_id)] = store_row(store_id, item_id, STORE_TYPE_ITEM, ITEMS[item_id]["level_required"], raw)
     for store_id, food_id in FOOD_STORE.items():
         rows[str(store_id)] = store_row(store_id, food_id, STORE_TYPE_FOOD, food_id)
+    rows[str(INSTANT_ADULT_STORE_ID)] = store_row(INSTANT_ADULT_STORE_ID, INSTANT_ADULT_FOOD_ID, STORE_TYPE_FOOD, 0,
+                                                  flags=STORE_FLAG_NOT_IN_STORE)
     # DailyTreasure looks its store row up by GenericItem.genericItemId, which is 17 * 100000 + id
     rows[str(DAILY_TREASURE_STORE_ID)] = {
         **store_row(DAILY_TREASURE_STORE_ID, DAILY_TREASURE_ID, STORE_TYPE_GENERIC, 0, flags=STORE_FLAG_NOT_IN_STORE),
