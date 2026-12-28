@@ -8,25 +8,29 @@ played again in a browser, through [Ruffle](https://ruffle.rs/).
 ![Happy Aquarium running on this server](docs/screenshot.png)
 
 > **Status: early work in progress.** The client boots into a working tank and the store
-> works. The original item catalogue was recovered, but almost all the original art is lost.
+> works. The original item catalogue was recovered, but almost all the original art is lost:
+> part of it was recreated from old pictures or borrowed from Fish with Attitude.
 
 ## Status
 
 - [x] Original 101XP client boots (preloader, HUD, Harold, settings, day/night light)
 - [x] Player saves (coins, pearls, tank contents, client metadata) persisted as JSON
 - [x] Original item catalogue (304 items with their real prices, levels, timers and sizes)
-- [x] Store and purchasing (only items whose art survived: currently the Clownfish)
+- [x] Store and purchasing (only items with art: the original Clownfish, plus 42 animals, 23 decorations and 2 chests that were recreated)
+- [x] Placing decorations (their position is saved)
+- [x] Renaming fish and tanks
 - [x] Fish swim and animate in the tank
 - [x] Feeding
 - [x] Buying food in the store's Feed tab
 - [x] Cleaning the tank
 - [x] Daily treasure chest (coins once a day, "play again" for pearls)
 - [x] Fish growth
+- [x] Music (published by its composer)
 - [ ] Selling fish
 - [ ] Breeding
 - [ ] UI text (`lang/en.xml` is lost: some labels show raw `TXT_*` keys)
-- [ ] Real tanks, gravels, wallpapers, decorations and most fish (lost, see [wanted list](docs/ASSET_FORMATS.md#wanted))
-- [ ] Sound effects and music (lost; served as silence)
+- [ ] Original tanks, gravels, wallpapers, decorations and most fish (lost, see [wanted list](docs/ASSET_FORMATS.md#wanted))
+- [ ] Sound effects (lost; served as silence)
 - [ ] Neighbors, gifts, expeditions, mini-games
 
 ## Requirements
@@ -110,7 +114,7 @@ happy-aquarium-server/
 │   │   └── data/           original 2010 CrowdStar catalogue (populate_store.php)
 │   └── templates/play.html page embedding the client with Ruffle
 ├── config.json             server settings and game balance values
-├── assets/                 the game CDN (original files + generated stubs)
+├── assets/                 the game CDN (original files, recreated assets, generated stubs)
 ├── tools/
 │   ├── make_stub_swf.py    regenerates the placeholder SWFs
 │   └── missing_assets.py   lists the catalogue's art files missing from assets/
@@ -123,7 +127,8 @@ happy-aquarium-server/
 The most valuable contribution is **original game files**. If you played Happy Aquarium,
 your browser cache, an old hard drive or a Flash cache folder may still hold some of them.
 `python tools/missing_assets.py` prints every art file the original catalogue references
-and that is still missing (373 of 374), with its exact path. Drop a recovered file into
+and that has no file yet, with its exact path. The originals of the
+recreated assets are still wanted too. Drop a recovered file into
 `assets/` at that path and the item appears in the game with its original data.
 See also the [wanted list](docs/ASSET_FORMATS.md#wanted).
 
