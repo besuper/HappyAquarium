@@ -4,6 +4,12 @@ from urllib.parse import urlsplit
 
 from ..config import CONFIG
 
+FACEBOOK_PAGE_CALLS = (
+    "publishActivity", "showItemDialog", "showFishDialog", "showLevelDialog", "showEggDialog", "showEggHatchedDialog",
+    "showOrphanDialog", "showAchievementDialog", "shareWithFriends", "shareMysteryBox", "showPopup", "neighborsPage",
+    "giftPage",
+)
+
 PLATFORM = {
     "achievementsActive": False,
     "activeFBCred": False,
@@ -28,7 +34,7 @@ PLATFORM = {
     "lotteryActive": False,
     "midwayGameActive": False,
     "playspanIsActive": False,
-    "protocols": {},
+    "protocols": {name: "none" for name in FACEBOOK_PAGE_CALLS},
     "saleOfTheDayActive": False,
     "spinAndWinActive": False,
     "superFishClubActive": False,
