@@ -1,0 +1,22 @@
+name: Release game
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish the zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git update-index --chmod=+x start-linux.sh start-macos.command
+          zip="HappyAquarium-$GITHUB_REF_NAME.zip"
+          git archive --prefix="${zip%.zip}/" -o "$zip" "$(git write-tree)"
+          gh release create "$GITHUB_REF_NAME" "$zip" --title "Happy Aquarium $GITHUB_REF_NAME" --generate-notes

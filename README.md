@@ -33,11 +33,27 @@ played again in a browser, through [Ruffle](https://ruffle.rs/).
 - [ ] Sound effects (lost; served as silence)
 - [ ] Neighbors, gifts, expeditions, mini-games
 
+## Play
+
+1. Install [Python](https://www.python.org/downloads/) 3.9 or newer.
+2. Download the zip from the [releases](https://github.com/besuper/HappyAquarium/releases) and extract it.
+3. Start the file for your system:
+   - **Windows:** double-click `start-windows.bat`.
+   - **Linux:** run `./start-linux.sh` in a terminal.
+   - **macOS:** double-click `start-macos.command`. macOS blocks it the first time: allow it in
+     System Settings > Privacy & Security > Open Anyway.
+
+The first start needs an internet connection. The game then opens in your browser: close the
+window of the script to stop it.
+
+**Updating:** your saves are in the `data` folder. Copy it from the old version into the new one.
+
+The rest of this page is for developers.
+
 ## Requirements
 
 - Python **3.9+**
-- A modern browser (Chrome, Firefox, Edge). Ruffle is loaded from unpkg, so the first
-  load needs an internet connection (see [Configuration](#configuration) to self-host it).
+- A modern browser (Chrome, Firefox, Edge)
 
 ## Installation
 
