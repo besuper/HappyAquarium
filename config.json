@@ -3,7 +3,7 @@
     "assets_dir": "assets",
     "players_dir": "data/players",
     "default_user": "player",
-    "ruffle_url": "https://unpkg.com/@ruffle-rs/ruffle",
+    "ruffle_url": "/ruffle/ruffle.js",
     "flash_log": true
   },
   "new_player": {

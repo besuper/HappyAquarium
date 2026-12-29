@@ -1,16 +1,20 @@
 import json
 import logging
+import mimetypes
 import re
 from urllib.parse import urlencode
 
 from flask import Flask, Response, abort, render_template, request, send_from_directory
 
-from .config import CONFIG
+from .config import CONFIG, PROJECT_ROOT
 from . import actions
 from .storage import PlayerStore, app_user_id, valid_user
 from .swf import SILENT_MP3, patched_main_swf
 
 log = logging.getLogger("happyaquarium")
+
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("application/wasm", ".wasm")
 
 MAIN_SWF = "main_deploy_preloaded.swf"
 CROSSDOMAIN = """<?xml version="1.0"?>
@@ -85,6 +89,10 @@ def create_app(config=CONFIG):
             return Response(SILENT_MP3, mimetype="audio/mpeg")
         log.info("missing asset: %s", path)
         abort(404)
+
+    @app.get("/ruffle/<path:path>")
+    def ruffle(path):
+        return send_from_directory(PROJECT_ROOT / "ruffle", path)
 
     @app.get("/crossdomain.xml")
     def crossdomain():
